@@ -3,7 +3,7 @@ from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.deps import admin_required, staff_required
+from app.core.deps import admin_required
 from app.modules.auth.models import User, UserRole
 from app.modules.auth.schemas import UserOut
 from app.modules.courses.models import Course
@@ -45,7 +45,7 @@ def list_users(
 
 
 @router.get("/users/{user_id}", response_model=UserOut)
-def get_user(user_id: int, db: Session = Depends(get_db), _: User = Depends(staff_required)):
+def get_user(user_id: int, db: Session = Depends(get_db), _: User = Depends(admin_required)):
     user = db.get(User, user_id)
     if not user:
         raise HTTPException(404, "User not found")

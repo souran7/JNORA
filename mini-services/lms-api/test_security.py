@@ -145,6 +145,11 @@ check("refresh token dies after password change", r.status_code == 401)
 r = requests.post(f"{BASE}/auth/register", json={"email": "short@test.io", "password": "abc123", "full_name": "Short"})
 check("passwords under 8 chars rejected", r.status_code == 422)
 
+print("== user endpoint access ==")
+check("instructor cannot read arbitrary user via /users/{id}", requests.get(f"{BASE}/users/1", headers=S).status_code == 403)
+check("student cannot read arbitrary user via /users/{id}", requests.get(f"{BASE}/users/1", headers=X).status_code == 403)
+check("admin can read user via /users/{id}", requests.get(f"{BASE}/users/1", headers=A).status_code == 200)
+
 print("== admin user deletion ==")
 r = requests.get(f"{BASE}/users", headers=A, params={"search": "sarah"}).json()["items"][0]
 check("cannot delete an instructor who still owns courses",

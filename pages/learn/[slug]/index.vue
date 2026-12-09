@@ -1,5 +1,6 @@
 <script setup lang="ts">
 /** /learn/:slug → redirect into the course player (it picks first incomplete lesson). */
+definePageMeta({ middleware: 'auth' })
 const route = useRoute()
 onMounted(() => {
   navigateTo(`/learn/${route.params.slug}/0`, { replace: true })
