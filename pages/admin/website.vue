@@ -263,7 +263,7 @@ const homeCount = computed(() => (form.value.services?.items || []).filter((i: a
           <p class="text-sm text-slate-600 -mt-2">Shown on the Contact page and in the footer. Leave a field empty to hide it.</p>
           <div class="grid sm:grid-cols-2 gap-4">
             <div><label class="label" for="c-email">Email</label><input id="c-email" v-model="form.contact.email" type="email" maxlength="255" class="input" placeholder="hello@pathway.com" /></div>
-            <div><label class="label" for="c-phone">Phone</label><input id="c-phone" v-model="form.contact.phone" type="tel" maxlength="50" class="input" placeholder="+234 …" /></div>
+            <div><label class="label" for="c-phone">Phone</label><input id="c-phone" v-model="form.contact.phone" type="tel" maxlength="50" class="input" placeholder="+91 …" /></div>
           </div>
           <div><label class="label" for="c-addr">Address</label><textarea id="c-addr" v-model="form.contact.address" rows="2" maxlength="300" class="input" /></div>
           <div><label class="label" for="c-hours">Opening hours</label><input id="c-hours" v-model="form.contact.hours" maxlength="120" class="input" placeholder="Mon–Fri, 9am–5pm WAT" /></div>
