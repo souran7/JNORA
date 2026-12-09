@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-slate-50 text-slate-800 antialiased; }
+
+html.dark body { @apply bg-slate-950 text-slate-200; }
+html.dark { color-scheme: dark; }
+
+/* ---- reusable primitives ---- */
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500; }
+  .btn-secondary { @apply btn bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus:ring-slate-400; }
+  .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500; }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100 focus:ring-slate-300; }
+  .card { @apply bg-white rounded-xl border border-slate-200 shadow-card; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition; }
+  .label { @apply block text-sm font-medium text-slate-700 mb-1; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .table-base { @apply min-w-full divide-y divide-slate-200 text-sm; }
+  .table-base thead th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 bg-slate-50; }
+  .table-base tbody td { @apply px-4 py-3 text-slate-700 align-middle; }
+}
+
+/* thin scrollbars */
+.nice-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.nice-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+.nice-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* simple prose for lesson text / descriptions */
+.rich-text h1 { @apply text-2xl font-bold my-4; }
+.rich-text h2 { @apply text-xl font-bold my-3; }
+.rich-text h3 { @apply text-lg font-semibold my-2; }
+.rich-text p { @apply my-3 leading-relaxed; }
+.rich-text ul { @apply list-disc pl-6 my-3 space-y-1; }
+.rich-text ol { @apply list-decimal pl-6 my-3 space-y-1; }
+.rich-text code { @apply bg-slate-100 rounded px-1 py-0.5 text-sm font-mono; }
+.rich-text pre { @apply bg-slate-900 text-slate-100 rounded-lg p-4 my-3 overflow-x-auto text-sm; }
+.rich-text blockquote { @apply border-l-4 border-brand-500 pl-4 italic text-slate-600 my-3; }
+.rich-text a { @apply text-brand-600 underline; }
+
+/* toast animation */
+.toast-enter-active, .toast-leave-active { transition: all .25s ease; }
+.toast-enter-from, .toast-leave-to { opacity: 0; transform: translateY(8px); }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
+
+/* ============================================================
+   DARK MODE
+   The toggle adds a `dark` class on <html> (see useTheme.ts).
+   Instead of touching every template, light-palette utility
+   classes are remapped app-wide under `html.dark`. Everything
+   is wrapped in @media screen so printing always stays light.
+   ============================================================ */
+@media screen {
+  /* surfaces */
+  html.dark .bg-white { background-color: #0f172a; }            /* slate-900 */
+  html.dark .bg-slate-50 { background-color: #020617; }         /* slate-950 */
+  html.dark .bg-slate-100 { background-color: #1e293b; }        /* slate-800 */
+  html.dark .bg-slate-200 { background-color: #334155; }        /* slate-700 */
+
+  /* hover surfaces */
+  html.dark .hover\:bg-slate-50:hover { background-color: rgba(15, 23, 42, .6); }
+  html.dark .hover\:bg-slate-100:hover { background-color: #1e293b; }
+  html.dark .hover\:bg-slate-200:hover { background-color: #334155; }
+  html.dark .hover\:bg-white:hover { background-color: #1e293b; }
+
+  /* borders + dividers */
+  html.dark .border { border-color: #334155; }  /* Tailwind default border color */
+  html.dark .border-slate-100 { border-color: #1e293b; }
+  html.dark .border-slate-200 { border-color: #1e293b; }
+  html.dark .border-slate-300 { border-color: #334155; }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
+  html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
+
+  /* body text on light surfaces */
+  html.dark .text-slate-900 { color: #f1f5f9; }
+  html.dark .text-slate-800 { color: #e2e8f0; }
+  html.dark .text-slate-700 { color: #cbd5e1; }
+  html.dark .text-slate-600 { color: #94a3b8; }
+  html.dark .text-slate-500 { color: #94a3b8; }
+
+  /* brand accents (light chips -> dark chips) */
+  html.dark .bg-brand-50 { background-color: rgba(67, 56, 202, .22); }
+  html.dark .bg-brand-100 { background-color: rgba(67, 56, 202, .32); }
+  html.dark .text-brand-800 { color: #a5b4fc; }
+  html.dark .text-brand-700 { color: #a5b4fc; }
+  html.dark .text-brand-600 { color: #818cf8; }
+  html.dark .text-brand-500 { color: #818cf8; }
+  html.dark .border-brand-300 { border-color: rgba(129, 140, 248, .35); }
+  html.dark .border-brand-200 { border-color: rgba(129, 140, 248, .25); }
+  html.dark .hover\:bg-brand-50:hover { background-color: rgba(67, 56, 202, .32); }
+
+  /* status colors */
+  html.dark .bg-amber-50 { background-color: rgba(180, 83, 9, .16); }
+  html.dark .bg-rose-50 { background-color: rgba(190, 18, 60, .16); }
+  html.dark .bg-sky-50 { background-color: rgba(2, 132, 199, .16); }
+  html.dark .text-amber-700 { color: #fbbf24; }
+  html.dark .text-amber-600 { color: #fbbf24; }
+  html.dark .text-rose-700 { color: #fb7185; }
+  html.dark .text-rose-600 { color: #fb7185; }
+  html.dark .text-sky-600 { color: #38bdf8; }
+  html.dark .text-violet-600 { color: #a78bfa; }
+  html.dark .text-violet-700 { color: #c4b5fd; }
+  html.dark .bg-violet-50 { background-color: rgba(124, 58, 237, .18); }
+  html.dark .text-sky-700 { color: #7dd3fc; }
+  html.dark .hover\:bg-brand-100:hover { background-color: rgba(67, 56, 202, .4); }
+  html.dark .bg-amber-100 { background-color: rgba(180, 83, 9, .24); }
+  html.dark .text-amber-800 { color: #fcd34d; }
+  html.dark .border-rose-200 { border-color: rgba(244, 63, 94, .3); }
+
+  /* focus rings: dark offset so ring halos don't glow white */
+  html.dark { --tw-ring-offset-color: #020617; }
+
+  /* primitives get the same treatment through the remaps above;
+     only shadows need extra depth here */
+  html.dark .card { box-shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35); }
+  html.dark .rich-text code { background-color: #1e293b; }
+
+  /* scrollbars */
+  html.dark .nice-scroll::-webkit-scrollbar-thumb { background: #334155; }
+}
+
+/* theme toggle icon transition */
+.theme-icon-enter-active, .theme-icon-leave-active { transition: opacity .15s ease, transform .15s ease; }
+.theme-icon-enter-from, .theme-icon-leave-to { opacity: 0; transform: rotate(-45deg) scale(.6); }
+
+/* lesson player renders on a dark surface regardless of theme */
+.lesson-dark .rich-text code { background-color: #1e293b; color: #e2e8f0; }
+.lesson-dark .rich-text blockquote { color: #cbd5e1; }
+.lesson-dark .rich-text a { color: #818cf8; }
+.rich-text img { max-width: 100%; height: auto; }
+
+/* keyboard focus: one consistent, visible outline everywhere (mouse clicks don't show it) */
+a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible,
+input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible {
+  outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 0.375rem;
+}
+.lesson-dark a:focus-visible, .lesson-dark button:focus-visible { outline-color: #818cf8; }
+
+/* white buttons on dark or brand surfaces stay white in both themes */
+html .btn-light, html.dark .btn-light { background-color: #fff; color: #0f172a; }
+html .btn-light:hover, html.dark .btn-light:hover { background-color: #f1f5f9; }
+/* outlined buttons on dark or brand surfaces */
+html .btn-outline-light, html.dark .btn-outline-light { border: 1px solid rgba(255, 255, 255, .55); color: #fff; background: transparent; }
+html .btn-outline-light:hover, html.dark .btn-outline-light:hover { background-color: rgba(255, 255, 255, .1); }
+
+/* phone swipe rows: cards scroll sideways on small screens, grid from sm: up */
+.swipe-row { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding: 0.25rem 1rem 0.75rem; scrollbar-width: none; }
+.swipe-row::-webkit-scrollbar { display: none; }
+.swipe-row > * { flex: 0 0 78%; scroll-snap-align: start; }
+@media (min-width: 640px) {
+  .swipe-row { display: grid; overflow: visible; margin-inline: 0; padding: 0; gap: 1rem; }
+  .swipe-row > * { flex: none; }
+}
+/* small labels sitting on images or covers keep dark-on-white in both themes */
+html .chip-light, html.dark .chip-light { background-color: rgba(255, 255, 255, .92); color: #334155; }

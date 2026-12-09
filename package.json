@@ -1,0 +1,27 @@
+{
+  "name": "pathway-lms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --port 3000 --host 0.0.0.0",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "echo 'lint skipped (nuxt)'",
+    "db:push": "echo 'Backend uses SQLAlchemy + SQLite; nothing to push'",
+    "seed": "cd mini-services/lms-api && python3 app/seed.py"
+  },
+  "dependencies": {
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@tiptap/extension-image": "^3.31.4",
+    "@tiptap/extension-placeholder": "^3.31.4",
+    "@tiptap/pm": "^3.31.4",
+    "@tiptap/starter-kit": "^3.31.4",
+    "@tiptap/vue-3": "^3.31.4",
+    "lucide-vue-next": "^0.525.0",
+    "nuxt": "^3.19.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  }
+}
