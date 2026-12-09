@@ -1,6 +1,7 @@
 /** Admin-editable website copy (Admin → Website). Loaded once per visit; the API always fills in defaults. */
 export interface SiteCard { icon: string; title: string; text: string }
 export interface SiteService extends SiteCard { summary: string; topic: string; on_home: boolean }
+export interface CarouselSlide { image_url: string; title?: string; subtitle?: string; link_label?: string; link_url?: string }
 export interface SiteContent {
   home: Record<string, string>
   services: { hero_title: string; hero_lead: string; items: SiteService[]; cta_title: string; cta_text: string }
@@ -9,6 +10,7 @@ export interface SiteContent {
   contact: { email: string; phone: string; address: string; hours: string; hero_title: string; hero_lead: string }
   social: Record<string, string>
   banner: { enabled: boolean; text?: string; link_label?: string; link_url?: string; tone?: 'brand' | 'amber' | 'slate' }
+  carousel?: { enabled: boolean; autoplay: boolean; interval_seconds: number; slides: CarouselSlide[] }
   legal: { privacy_html: string | null; terms_html: string | null; updated: string }
 }
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Save, KeyRound } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Profile - Pathway' })
+useSeoMeta({ title: 'Profile - JNORA' })
 definePageMeta({ middleware: 'auth', layout: 'dashboard' })
 
 const api = useApi()

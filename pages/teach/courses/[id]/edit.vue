@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Save, Rocket, Undo2, Archive, Trash2, Upload, CheckCircle2, Circle, AlertCircle } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Course settings - Pathway' })
+useSeoMeta({ title: 'Course settings - JNORA' })
 definePageMeta({ middleware: 'staff', layout: 'dashboard' })
 
 const route = useRoute()

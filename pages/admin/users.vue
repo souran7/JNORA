@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Search, Trash2, ShieldCheck, Ban, CheckCircle2, UserCog, ArrowUpDown } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'User management - Pathway' })
+useSeoMeta({ title: 'User management - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const api = useApi()

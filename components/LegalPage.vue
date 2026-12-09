@@ -6,7 +6,7 @@ const label = computed(() => (props.html ? props.customUpdated || '' : props.upd
 
 <template>
   <div>
-    <PageHero eyebrow="Pathway Technology Ltd." :title="title" :lead="label ? `Last updated: ${label}` : undefined" />
+    <PageHero eyebrow="JNORA Technology Ltd." :title="title" :lead="label ? `Last updated: ${label}` : undefined" />
     <!-- eslint-disable-next-line vue/no-v-html -- sanitized by the API on save -->
     <article v-if="html" class="max-w-3xl mx-auto px-4 sm:px-6 py-12 rich-text text-slate-700" v-html="html" />
     <article v-else class="max-w-3xl mx-auto px-4 sm:px-6 py-12 rich-text text-slate-700">

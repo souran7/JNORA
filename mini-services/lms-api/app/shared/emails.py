@@ -17,11 +17,11 @@ def _layout(title: str, body: str, cta: tuple[str, str] | None = None) -> str:
                   f'padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600">{escape(label)}</a></p>'
                   f'<p style="color:#64748b;font-size:12px">Or open this link: {escape(link)}</p>')
     return f"""<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0f172a">
-<p style="font-weight:800;font-size:18px;color:#4f46e5;margin:0 0 20px">Pathway</p>
+<p style="font-weight:900;font-size:20px;letter-spacing:-0.02em;color:#0f172a;margin:0 0 20px">JNO<span style="color:#4829db">RA</span></p>
 <h1 style="font-size:20px;margin:0 0 12px">{escape(title)}</h1>
 {body}{button}
 <hr style="border:none;border-top:1px solid #e2e8f0;margin:28px 0 12px">
-<p style="color:#94a3b8;font-size:12px">You're receiving this because you have a Pathway account.</p></div>"""
+<p style="color:#94a3b8;font-size:12px">You're receiving this because you have a JNORA account.</p></div>"""
 
 
 def _p(text: str) -> str:
@@ -31,7 +31,7 @@ def _p(text: str) -> str:
 def password_reset(to: str, name: str, token: str) -> None:
     link = _url(f"/forgot-password?token={token}")
     minutes = settings.RESET_TOKEN_EXPIRE_MINUTES
-    send_email(to, "Reset your Pathway password", _layout(
+    send_email(to, "Reset your JNORA password", _layout(
         "Reset your password",
         _p(f"Hi {escape(name)},") + _p(f"Someone asked to reset your password. The link works once and expires in {minutes} minutes.")
         + _p("If this wasn't you, you can ignore this email - your password stays the same."),
@@ -39,9 +39,9 @@ def password_reset(to: str, name: str, token: str) -> None:
 
 
 def welcome(to: str, name: str, instructor_requested: bool) -> None:
-    extra = _p("You asked to teach on Pathway. An admin will review your request; meanwhile you can start learning.") \
+    extra = _p("You asked to teach on JNORA. An admin will review your request; meanwhile you can start learning.") \
         if instructor_requested else ""
-    send_email(to, "Welcome to Pathway", _layout(
+    send_email(to, "Welcome to JNORA", _layout(
         f"Welcome, {name.split(' ')[0]}!", _p("Your account is ready.") + extra, ("Browse courses", _url("/courses"))))
 
 
@@ -72,7 +72,7 @@ def certificate_issued(to: str, name: str, course_title: str, serial: str) -> No
 
 
 def instructor_approved(to: str, name: str) -> None:
-    send_email(to, "You can now teach on Pathway", _layout(
+    send_email(to, "You can now teach on JNORA", _layout(
         "Instructor access approved", _p(f"Hi {escape(name)}, an admin approved your instructor access."),
         ("Create your first course", _url("/teach/courses/new"))))
 
@@ -96,8 +96,8 @@ def enquiry_received(to: str, e) -> None:
 
 
 def enquiry_ack(to: str, name: str, topic: str) -> None:
-    send_email(to, "We've received your message - Pathway Technology", _layout(
+    send_email(to, "We've received your message - JNORA Technology", _layout(
         "Thanks for reaching out",
-        _p(f"Hi {escape(name.split(' ')[0])}, thanks for contacting Pathway Technology Ltd. about "
+        _p(f"Hi {escape(name.split(' ')[0])}, thanks for contacting JNORA Technology Ltd. about "
            f"<b>{escape(topic)}</b>. Our team will get back to you shortly.")
         + _p("In the meantime, you can explore our courses."), ("Explore courses", _url("/courses"))))

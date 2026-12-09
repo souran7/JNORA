@@ -54,11 +54,11 @@ def certificate_pdf(serial: str, request: Request, db: Session = Depends(get_db)
         raise HTTPException(404, "Certificate not found - please check the serial number")
     if cert.revoked_at:
         raise HTTPException(410, "This certificate has been revoked")
-    origin = request.headers.get("x-forwarded-host") or request.headers.get("host") or "pathway"
+    origin = request.headers.get("x-forwarded-host") or request.headers.get("host") or "jnora"
     pdf = render_certificate_pdf(
         user_name=cert.user_name, course_title=cert.course_title, instructor_name=cert.instructor_name,
         issued_at=cert.issued_at, serial=cert.serial, verify_url=f"{origin}/certificates/{cert.serial}",
     )
-    filename = f"Pathway-certificate-{cert.serial}.pdf"
+    filename = f"JNORA-certificate-{cert.serial}.pdf"
     return Response(pdf, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})

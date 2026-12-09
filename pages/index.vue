@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ArrowRight, Sparkles, Award, GraduationCap, Video } from 'lucide-vue-next'
+import { ArrowRight, Sparkles, Award, GraduationCap, Video, Quote } from 'lucide-vue-next'
 
 useSeoMeta({
-  title: 'Pathway Technology Ltd. - Technology. Learning. Innovation. Growth.',
+  title: 'JNORA Technology Ltd. - Technology. Learning. Innovation. Growth.',
   description: 'Technology solutions and digital learning that help businesses, institutions, professionals and individuals thrive in a rapidly changing digital world.',
 })
 
@@ -68,14 +68,13 @@ const reasons = computed(() => content.value?.reasons.items || [])
       </div>
     </section>
 
-
-
+    <HomeBannerCarousel />
 
     <!-- learn -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
       <div class="grid lg:grid-cols-[1fr_1.4fr] gap-10 items-start">
         <div>
-          <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-600">Learn With Pathway</p>
+          <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-600">Learn With JNORA</p>
           <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ h.learn_title }}</h2>
           <p class="mt-4 text-slate-600 leading-relaxed">{{ h.learn_text }}</p>
           <NuxtLink to="/courses" class="btn-primary mt-6 inline-flex px-6 py-3">Explore Courses <ArrowRight class="w-4 h-4" /></NuxtLink>
@@ -112,11 +111,53 @@ const reasons = computed(() => content.value?.reasons.items || [])
       </div>
     </section>
 
+    <!-- founder -->
+    <section v-if="h.founder_quote || h.founder_photo" class="bg-white dark:bg-slate-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
+        <div class="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-brand-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-brand-950/30 p-6 sm:p-10 lg:p-12 shadow-card">
+          <div class="grid md:grid-cols-[17rem_1fr] lg:grid-cols-[20rem_1fr] gap-8 lg:gap-12 items-center">
+            <div v-if="safeUrl(h.founder_photo)" class="mx-auto md:mx-0 w-full max-w-[18rem] md:max-w-none">
+              <div class="relative rounded-2xl overflow-hidden aspect-square ring-4 ring-brand-100 dark:ring-brand-900/60 shadow-lg bg-slate-100 dark:bg-slate-800">
+                <img
+                  :src="safeUrl(h.founder_photo)"
+                  :alt="h.founder_name || 'Souran Jash'"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
+                {{ h.founder_badge || "Founder's Note" }}
+              </p>
+              <Quote class="w-9 h-9 text-brand-300 dark:text-brand-700 mt-4 mb-3" aria-hidden="true" />
+              <blockquote class="text-xl sm:text-2xl lg:text-[1.65rem] font-semibold text-slate-900 dark:text-white leading-relaxed tracking-tight">
+                “{{ h.founder_quote }}”
+              </blockquote>
+              <div class="mt-6 pt-5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p class="text-lg font-extrabold text-slate-900 dark:text-white">
+                    {{ h.founder_name || 'Souran Jash' }}
+                  </p>
+                  <p v-if="h.founder_role" class="text-sm font-medium text-brand-600 dark:text-brand-400 mt-0.5">
+                    {{ h.founder_role }}
+                  </p>
+                </div>
+                <NuxtLink to="/about" class="text-sm font-semibold text-brand-700 dark:text-brand-400 hover:underline inline-flex items-center gap-1">
+                  Our story <ArrowRight class="w-4 h-4" />
+                </NuxtLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- why -->
 
     <section class="bg-slate-900 text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
-        <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-400">Why Choose Pathway?</p>
+        <p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-400">Why Choose JNORA?</p>
         <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight max-w-2xl">{{ h.why_title }}</h2>
         <p class="mt-3 text-slate-300 max-w-2xl leading-relaxed">
           {{ h.why_text }}

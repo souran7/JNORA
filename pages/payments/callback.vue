@@ -2,7 +2,7 @@
 import { CheckCircle2, XCircle, Loader2, Clock } from 'lucide-vue-next'
 
 // Paystack sends the student back here: /payments/callback?reference=...&trxref=...
-useSeoMeta({ title: 'Confirming payment - Pathway' })
+useSeoMeta({ title: 'Confirming payment - JNORA' })
 definePageMeta({ middleware: 'auth' })
 
 const route = useRoute()

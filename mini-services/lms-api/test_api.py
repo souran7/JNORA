@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end API smoke test for Pathway LMS.
+"""End-to-end API smoke test for JNORA LMS.
 
 Safe to re-run: test users/courses created here are reused across runs.
 Run against a freshly seeded database for exact seed-count assertions.
@@ -30,9 +30,9 @@ def login(email, password):
 
 
 print("== auth ==")
-admin_tok, r = login("admin@pathway.demo", "Admin123!")
+admin_tok, r = login("admin@jnora.demo", "Admin123!")
 check("admin login", r.status_code == 200)
-sarah_tok, r = login("sarah@pathway.demo", "Teach123!")
+sarah_tok, r = login("sarah@jnora.demo", "Teach123!")
 check("instructor login", r.status_code == 200)
 stud_tok, r = login("emma@example.com", "Study123!")
 check("student login", r.status_code == 200)

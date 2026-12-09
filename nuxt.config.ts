@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   },
   // /api/** is forwarded to the FastAPI backend by server/api/[...path].ts (same-origin, so the
   // API's HttpOnly session cookies are first-party). Override at runtime with env vars:
-  //   NUXT_API_ORIGIN   e.g. https://pathway-api.vercel.app
+  //   NUXT_API_ORIGIN   e.g. https://jnora-api.vercel.app
   //   NUXT_PROXY_SECRET same value as the API's PROXY_SHARED_SECRET
   runtimeConfig: {
     apiOrigin: 'http://127.0.0.1:8000',
@@ -35,12 +35,12 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Pathway Technology Ltd. - Technology. Learning. Innovation. Growth.',
+      title: 'JNORA Technology Ltd. - Technology. Learning. Innovation. Growth.',
       htmlAttrs: { lang: 'en' },
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Pathway Technology Ltd. provides technology solutions and digital learning - web and software development, IT consulting, digital transformation, corporate training and online courses.' },
+        { name: 'description', content: 'JNORA Technology Ltd. provides technology solutions and digital learning - web and software development, IT consulting, digital transformation, corporate training and online courses.' },
         { name: 'theme-color', content: '#4f46e5' }
       ],
       link: [

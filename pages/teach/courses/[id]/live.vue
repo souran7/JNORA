@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Plus, Video, ExternalLink, Users, Pencil, Ban, Trash2, PlayCircle, Radio, Download, AlertTriangle, Mail, Check, Minus } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Live classes - Pathway' })
+useSeoMeta({ title: 'Live classes - JNORA' })
 definePageMeta({ middleware: 'staff', layout: 'dashboard' })
 
 const route = useRoute()
@@ -217,7 +217,7 @@ const stateBadge: Record<string, [string, string]> = {
         </div>
         <p class="text-xs text-slate-500 mt-3">
           A class counts towards a learner's attendance only if it happened after they enrolled. "Need attention" means below
-          {{ reg.thresholds.rate }}% or missing the last {{ reg.thresholds.missed_in_a_row }} classes in a row. Present means the learner joined through Pathway.
+          {{ reg.thresholds.rate }}% or missing the last {{ reg.thresholds.missed_in_a_row }} classes in a row. Present means the learner joined through JNORA.
         </p>
       </template>
     </template>
@@ -277,7 +277,7 @@ const stateBadge: Record<string, [string, string]> = {
           <div class="grid sm:grid-cols-2 gap-2">
             <label class="flex gap-2 p-3 rounded-xl border cursor-pointer" :class="form.provider === 'jitsi' ? 'border-brand-500 bg-brand-50/50' : 'border-slate-200'">
               <input v-model="form.provider" type="radio" value="jitsi" class="mt-1 accent-brand-600" />
-              <span><b class="text-sm text-slate-800">Built-in video room</b><span class="block text-xs text-slate-500">Video, screen sharing and chat inside Pathway</span></span>
+              <span><b class="text-sm text-slate-800">Built-in video room</b><span class="block text-xs text-slate-500">Video, screen sharing and chat inside JNORA</span></span>
             </label>
             <label class="flex gap-2 p-3 rounded-xl border cursor-pointer" :class="form.provider === 'external' ? 'border-brand-500 bg-brand-50/50' : 'border-slate-200'">
               <input v-model="form.provider" type="radio" value="external" class="mt-1 accent-brand-600" />
@@ -294,7 +294,7 @@ const stateBadge: Record<string, [string, string]> = {
         <div v-if="modal.editing">
           <label class="label" for="teach-courses-id-liv-form-recording_url">Recording link <span class="text-slate-500 font-normal">(after the class)</span></label>
           <input id="teach-courses-id-liv-form-recording_url" v-model="form.recording_url" class="input" placeholder="YouTube, Vimeo or .mp4 link" />
-          <p class="text-xs text-slate-500 mt-1">Students watch it inside Pathway, with the same watch-only player as lessons.</p>
+          <p class="text-xs text-slate-500 mt-1">Students watch it inside JNORA, with the same watch-only player as lessons.</p>
         </div>
       </div>
       <template #footer>

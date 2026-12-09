@@ -28,9 +28,9 @@ def iso(dt):
 
 
 now = datetime.now(timezone.utc)
-S = auth("sarah@pathway.demo", "Teach123!")
-J = auth("james@pathway.demo", "Teach123!")
-A = auth("admin@pathway.demo", "Admin123!")
+S = auth("sarah@jnora.demo", "Teach123!")
+J = auth("james@jnora.demo", "Teach123!")
+A = auth("admin@jnora.demo", "Admin123!")
 email = f"live-{uuid.uuid4().hex[:6]}@test.io"
 r = requests.post(f"{BASE}/auth/register", json={"email": email, "password": "Learner123!", "full_name": "Live Learner"})
 L = {"Authorization": f"Bearer {r.json()['access_token']}"}
@@ -76,7 +76,7 @@ r = requests.post(f"{BASE}/live/{later['id']}/join", headers=L)
 check("can't join before doors open", r.status_code == 425, r.text)
 r = requests.post(f"{BASE}/live/{soon['id']}/join", headers=L)
 j = r.json()
-check("join returns a Jitsi room", r.ok and j["provider"] == "jitsi" and j["room"].startswith("pathway-") and not j["moderator"], r.text)
+check("join returns a Jitsi room", r.ok and j["provider"] == "jitsi" and j["room"].startswith("jnora-") and not j["moderator"], r.text)
 requests.post(f"{BASE}/live/{soon['id']}/join", headers=L)
 r = requests.post(f"{BASE}/live/{ext['id']}/join", headers=L)
 check("external class hands out the Zoom link at join time", r.ok and r.json()["url"] == "https://zoom.us/j/123456789")

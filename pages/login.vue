@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { LogIn, ShieldCheck } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Sign in - Pathway' })
+useSeoMeta({ title: 'Sign in - JNORA' })
 definePageMeta({ middleware: 'guest' })
 
 const auth = useAuth()
@@ -15,8 +15,8 @@ const loading = ref(false)
 
 const demoMode = useRuntimeConfig().public.demoMode
 const demoAccounts = [
-  { label: 'Admin', email: 'admin@pathway.demo', password: 'Admin123!' },
-  { label: 'Instructor', email: 'sarah@pathway.demo', password: 'Teach123!' },
+  { label: 'Admin', email: 'admin@jnora.demo', password: 'Admin123!' },
+  { label: 'Instructor', email: 'sarah@jnora.demo', password: 'Teach123!' },
   { label: 'Student', email: 'emma@example.com', password: 'Study123!' },
 ]
 

@@ -23,7 +23,7 @@ def auth(email, password):
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
 
-S = auth("sarah@pathway.demo", "Teach123!")
+S = auth("sarah@jnora.demo", "Teach123!")
 email = f"learn-{uuid.uuid4().hex[:8]}@test.io"
 r = requests.post(f"{BASE}/auth/register", json={"email": email, "password": "Learn123!", "full_name": "Learner"})
 L = {"Authorization": f"Bearer {r.json()['access_token']}"}

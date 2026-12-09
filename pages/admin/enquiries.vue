@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Inbox, Mail, Phone, CheckCircle2, RotateCcw } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Enquiries - Admin - Pathway' })
+useSeoMeta({ title: 'Enquiries - Admin - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const api = useApi()

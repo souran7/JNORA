@@ -3,7 +3,7 @@ import warnings
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-_DEV_SECRET = "pathway-dev-secret-change-in-production-3f9a1c7e2b"  # legacy default; never valid
+_DEV_SECRET = "jnora-dev-secret-change-in-production-3f9a1c7e2b"  # legacy default; never valid
 
 
 class Settings(BaseSettings):
@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    APP_NAME: str = "Pathway LMS API"
+    APP_NAME: str = "JNORA LMS API"
     API_PREFIX: str = "/api"
     # "development" or "production". Production refuses to start with an unsafe config.
     ENV: str = "development"
@@ -50,7 +50,7 @@ class Settings(BaseSettings):
     SMTP_PORT: int = 587
     SMTP_USER: str = ""
     SMTP_PASSWORD: str = ""
-    SMTP_FROM: str = "Pathway Technology <no-reply@pathway.local>"
+    SMTP_FROM: str = "JNORA Technology <no-reply@jnora.local>"
     SMTP_SECURITY: str = "starttls"            # starttls | ssl | none
     SMTP_TIMEOUT: int = 10
 

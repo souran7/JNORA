@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Search, X } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Browse courses - Pathway' })
+useSeoMeta({ title: 'Browse courses - JNORA' })
 
 const route = useRoute()
 const router = useRouter()

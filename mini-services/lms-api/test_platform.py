@@ -101,7 +101,7 @@ db_file = os.path.join(here, "data", "test_platform.db")
 env = {**os.environ,
        "LMS_DATABASE_URL": os.environ.get("TEST_DATABASE_URL", f"sqlite:///{db_file}"),
        "SMTP_HOST": "127.0.0.1", "SMTP_PORT": str(SMTP_PORT), "SMTP_SECURITY": "none",
-       "SMTP_FROM": "Pathway <no-reply@pathway.test>",
+       "SMTP_FROM": "JNORA <no-reply@jnora.test>",
        "PAYSTACK_ENABLED": "true", "PAYSTACK_SECRET_KEY": SECRET,
        "PAYSTACK_BASE_URL": f"http://127.0.0.1:{PAYSTACK_PORT}", "PAYMENT_CURRENCY": "INR",
        "FRONTEND_URL": "https://lms.example.com", "AUTH_RATE_LIMIT_PER_MINUTE": "1000"}
@@ -148,10 +148,10 @@ try:
     s = requests.Session()
     s.post(f"{BASE}/auth/register", json={"email": email, "password": "Mailer123!", "full_name": "Mail Tester"})
     time.sleep(0.3)
-    check("welcome email sent", any("Welcome to Pathway" in m["data"] for m in mails_to(email)))
+    check("welcome email sent", any("Welcome to JNORA" in m["data"] for m in mails_to(email)))
     requests.post(f"{BASE}/auth/forgot-password", json={"email": email})
     time.sleep(0.3)
-    reset = [m for m in mails_to(email) if "Reset your Pathway password" in m["data"]]
+    reset = [m for m in mails_to(email) if "Reset your JNORA password" in m["data"]]
     link = re.search(r"https://lms\.example\.com/forgot-password\?token=([\w.\-]+)", reset[-1]["data"]) if reset else None
     check("reset email contains a link to the site", bool(link))
     if link:
@@ -211,7 +211,7 @@ try:
           and not t.get(f"{BASE}/courses/{course['slug']}").json()["is_enrolled"])
 
     admin = requests.Session()
-    admin.post(f"{BASE}/auth/login", json={"email": "admin@pathway.demo", "password": "Admin123!"})
+    admin.post(f"{BASE}/auth/login", json={"email": "admin@jnora.demo", "password": "Admin123!"})
     revenue = admin.get(f"{BASE}/admin/stats").json()["revenue"]
     check("admin revenue = real successful payments", abs(revenue - 2 * course["price"]) < 0.01, revenue)
     check("admin payments list", len(admin.get(f"{BASE}/admin/payments").json()) >= 3)

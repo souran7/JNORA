@@ -4,7 +4,7 @@ const showRevenue = computed(() => _platform.value.payments_enabled || (stats.va
 const revenue = (n?: number | null) => new Intl.NumberFormat(undefined, { style: 'currency', currencyDisplay: 'narrowSymbol', currency: _platform.value.currency, maximumFractionDigits: 0 }).format(n || 0)
 import { Users, BookOpen, GraduationCap, DollarSign, ShieldCheck, Briefcase, User as UserIcon } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Admin - Pathway' })
+useSeoMeta({ title: 'Admin - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const api = useApi()
@@ -37,7 +37,7 @@ const roleIcon = (r: string) => (r === 'admin' ? ShieldCheck : r === 'instructor
   <div>
     <div class="mb-8">
       <h1 class="text-2xl font-extrabold text-slate-900">Platform overview</h1>
-      <p class="text-slate-600 mt-1">Everything happening across Pathway</p>
+      <p class="text-slate-600 mt-1">Everything happening across JNORA</p>
     </div>
 
     <div v-if="!loading && todo.length" class="card p-4 mb-6 flex flex-wrap items-center gap-x-6 gap-y-2">

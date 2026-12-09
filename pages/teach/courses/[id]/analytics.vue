@@ -3,7 +3,7 @@ const { config: _platform } = usePlatform()
 const revenue = (n?: number | null) => new Intl.NumberFormat(undefined, { style: 'currency', currencyDisplay: 'narrowSymbol', currency: _platform.value.currency, maximumFractionDigits: 0 }).format(n || 0)
 import { Users, Trophy, DollarSign, TrendingUp, BarChart3, ClipboardList } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Course analytics - Pathway' })
+useSeoMeta({ title: 'Course analytics - JNORA' })
 definePageMeta({ middleware: 'staff', layout: 'dashboard' })
 
 const route = useRoute()

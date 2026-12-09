@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Services - Pathway Technology Ltd.', description: 'Web and software development, IT solutions and consulting, digital transformation, technology and corporate training, LMS solutions and digital support.' })
+useSeoMeta({ title: 'Services - JNORA Technology Ltd.', description: 'Web and software development, IT solutions and consulting, digital transformation, technology and corporate training, LMS solutions and digital support.' })
 
 const { content } = useSiteContent()
 const sv = computed(() => content.value?.services)

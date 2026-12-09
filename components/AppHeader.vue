@@ -43,7 +43,7 @@ const menuItems = computed(() => {
   return items
 })
 
-// Public website sections (from the Pathway site map), then the app links.
+// Public website sections (from the JNORA site map), then the app links.
 const publicLinks = computed(() => [
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
@@ -72,7 +72,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <NuxtLink to="/" class="flex items-center gap-2.5 shrink-0 group">
         <BrandLogo class="transition-transform group-hover:scale-[1.02]" />
-        <span class="sr-only">Pathway Technology - home</span>
+        <span class="sr-only">JNORA Technology - home</span>
       </NuxtLink>
 
       <nav class="hidden md:flex items-center gap-1 text-sm font-medium">

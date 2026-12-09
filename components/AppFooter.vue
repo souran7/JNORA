@@ -63,7 +63,7 @@ const contact = computed(() => config.value.contact || {})
     </div>
     <div class="border-t border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row gap-2 items-center justify-between text-xs">
-        <span>© {{ new Date().getFullYear() }} Pathway Technology Ltd. All Rights Reserved.</span>
+        <span>© {{ new Date().getFullYear() }} JNORA Technology Ltd. All Rights Reserved.</span>
         <span class="flex gap-4">
           <NuxtLink to="/privacy" class="hover:text-white">Privacy Policy</NuxtLink>
           <NuxtLink to="/terms" class="hover:text-white">Terms &amp; Conditions</NuxtLink>

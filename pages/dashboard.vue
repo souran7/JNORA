@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Trophy, Flame, PlayCircle, Clock, ArrowRight, Target } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'My Learning - Pathway' })
+useSeoMeta({ title: 'My Learning - JNORA' })
 definePageMeta({ middleware: 'auth', layout: 'dashboard' })
 
 const api = useApi()

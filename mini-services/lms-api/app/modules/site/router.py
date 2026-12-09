@@ -115,6 +115,8 @@ def _public(c: dict) -> dict:
     out = dict(c)
     if not out["banner"].get("enabled") or not out["banner"].get("text"):
         out["banner"] = {"enabled": False}
+    if not out["carousel"].get("enabled") or not out["carousel"].get("slides"):
+        out["carousel"] = {"enabled": False, "autoplay": True, "interval_seconds": 5, "slides": []}
     return out
 
 

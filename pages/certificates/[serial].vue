@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Printer, ShieldCheck, ShieldX, BadgeCheck, XCircle, Download } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Certificate - Pathway' })
+useSeoMeta({ title: 'Certificate - JNORA' })
 
 const route = useRoute()
 const api = useApi()
@@ -74,7 +74,7 @@ const prettyDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, 
         <ShieldCheck class="w-8 h-8 text-brand-600 shrink-0" />
         <div class="text-sm flex-1 min-w-[12rem]">
           <b class="text-slate-800">Verified certificate.</b>
-          <span class="text-slate-500"> This certificate was issued by Pathway Technology Ltd. and is authentic.</span>
+          <span class="text-slate-500"> This certificate was issued by JNORA Technology Ltd. and is authentic.</span>
         </div>
         <div class="flex gap-2 shrink-0">
           <a :href="`/api/certificates/${cert.serial}/pdf`" download class="btn-primary text-sm"><Download class="w-4 h-4" /> Download PDF</a>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ChevronLeft, ChevronRight, ClipboardList, Unlock, CalendarDays, Video } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Calendar - Pathway' })
+useSeoMeta({ title: 'Calendar - JNORA' })
 definePageMeta({ middleware: 'auth', layout: 'dashboard' })
 
 const api = useApi()

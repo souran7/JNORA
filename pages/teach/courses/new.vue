@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowLeft } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'New course - Pathway' })
+useSeoMeta({ title: 'New course - JNORA' })
 definePageMeta({ middleware: 'staff', layout: 'dashboard' })
 
 const api = useApi()

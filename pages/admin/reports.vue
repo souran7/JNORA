@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Mail, Table2, BarChart3 } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Reports - Admin - Pathway' })
+useSeoMeta({ title: 'Reports - Admin - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const api = useApi()

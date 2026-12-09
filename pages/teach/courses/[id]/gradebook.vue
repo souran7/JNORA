@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ClipboardList, Download } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Gradebook - Pathway' })
+useSeoMeta({ title: 'Gradebook - JNORA' })
 definePageMeta({ middleware: 'staff', layout: 'dashboard' })
 
 const route = useRoute()

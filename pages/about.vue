@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Eye, Target, ArrowRight } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'About Us - Pathway Technology Ltd.', description: 'Technology with purpose. Learning with impact. Who we are, our vision, mission and values.' })
+useSeoMeta({ title: 'About Us - JNORA Technology Ltd.', description: 'Technology with purpose. Learning with impact. Who we are, our vision, mission and values.' })
 
 const { content } = useSiteContent()
 const a = computed(() => content.value?.about)
@@ -47,7 +47,7 @@ const a = computed(() => content.value?.about)
           <p class="mt-3 text-slate-600 leading-relaxed whitespace-pre-line">{{ a.what_we_do }}</p>
           <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <NuxtLink to="/services" class="btn-primary">Our Services <ArrowRight class="w-4 h-4" /></NuxtLink>
-            <NuxtLink to="/lms" class="font-semibold text-brand-700 hover:underline">Learn With Pathway →</NuxtLink>
+            <NuxtLink to="/lms" class="font-semibold text-brand-700 hover:underline">Learn With JNORA →</NuxtLink>
           </div>
         </div>
         <div v-if="a.commitment">

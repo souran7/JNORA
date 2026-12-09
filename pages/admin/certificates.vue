@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Search, ExternalLink, Download, Ban, RotateCcw } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Certificates - Admin - Pathway' })
+useSeoMeta({ title: 'Certificates - Admin - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const api = useApi()

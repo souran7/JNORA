@@ -43,8 +43,8 @@ def db(sql, **params):
 
 now = datetime.now(timezone.utc)
 naive_now = now.replace(tzinfo=None)
-S = auth("sarah@pathway.demo", "Teach123!")
-J = auth("james@pathway.demo", "Teach123!")
+S = auth("sarah@jnora.demo", "Teach123!")
+J = auth("james@jnora.demo", "Teach123!")
 
 print("== setup ==")
 cid = requests.post(f"{BASE}/teach/courses", headers=S, json={"title": f"Attendance course {uuid.uuid4().hex[:4]}"}).json()["id"]
@@ -101,7 +101,7 @@ check("non-enrolled blocked", requests.get(f"{BASE}/courses/{cid}/live/my-attend
 print("== access ==")
 check("other instructor blocked", requests.get(f"{BASE}/teach/courses/{cid}/attendance", headers=J).status_code == 403)
 check("learner blocked", requests.get(f"{BASE}/teach/courses/{cid}/attendance", headers=Ada).status_code == 403)
-A = auth("admin@pathway.demo", "Admin123!")
+A = auth("admin@jnora.demo", "Admin123!")
 check("admin allowed", requests.get(f"{BASE}/teach/courses/{cid}/attendance", headers=A).status_code == 200)
 
 print("== cancelled classes don't count ==")

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CheckCircle2, UserCheck } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Instructor applications - Admin - Pathway' })
+useSeoMeta({ title: 'Instructor applications - Admin - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const api = useApi()

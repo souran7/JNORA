@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Clock, Wrench, BarChart3, ClipboardCheck, Award, Video, User, Building2, Handshake, ArrowRight, Search } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'LMS / Courses - Pathway', description: 'Welcome to the Pathway Learning Management System - flexible, accessible and practical online learning.' })
+useSeoMeta({ title: 'LMS / Courses - JNORA', description: 'Welcome to the JNORA Learning Management System - flexible, accessible and practical online learning.' })
 
 const api = useApi()
 const auth = useAuth()
@@ -30,8 +30,8 @@ const why = [
 
 <template>
   <div>
-    <PageHero eyebrow="Pathway LMS" title="Learn. Develop. Grow."
-      lead="Welcome to the Pathway Learning Management System - your gateway to flexible, accessible, and practical online learning.">
+    <PageHero eyebrow="JNORA LMS" title="Learn. Develop. Grow."
+      lead="Welcome to the JNORA Learning Management System - your gateway to flexible, accessible, and practical online learning.">
       <NuxtLink to="/courses" class="btn btn-light px-6 py-3 font-bold">Explore Courses <ArrowRight class="w-4 h-4" /></NuxtLink>
       <NuxtLink v-if="!auth.isLoggedIn.value" to="/login" class="btn border border-white/30 text-white hover:bg-white/10 px-6 py-3 font-bold">Login to LMS</NuxtLink>
       <NuxtLink v-else :to="auth.homeFor(auth.user.value)" class="btn border border-white/30 text-white hover:bg-white/10 px-6 py-3 font-bold">My Learning</NuxtLink>
@@ -49,7 +49,7 @@ const why = [
     </section>
 
     <section class="max-w-7xl mx-auto px-4 sm:px-6">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Why Learn With Pathway?</h2>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Why Learn With JNORA?</h2>
       <div class="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div v-for="w in why" :key="w.title" class="card p-5 flex gap-4">
           <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><component :is="w.icon" class="w-5 h-5" /></div>
@@ -82,13 +82,13 @@ const why = [
         <div class="card p-6 flex flex-col">
           <User class="w-7 h-7 text-brand-600" />
           <h3 class="mt-3 text-lg font-bold text-slate-900">For Individuals</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">Develop skills, improve your professional capabilities, explore new areas of knowledge, and continue learning through courses available on the Pathway LMS.</p>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">Develop skills, improve your professional capabilities, explore new areas of knowledge, and continue learning through courses available on the JNORA LMS.</p>
           <NuxtLink to="/courses" class="btn-primary mt-5 self-start">Start Learning</NuxtLink>
         </div>
         <div class="card p-6 flex flex-col">
           <Building2 class="w-7 h-7 text-brand-600" />
           <h3 class="mt-3 text-lg font-bold text-slate-900">For Organizations</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">Use the Pathway learning platform to support employee development, onboarding, internal training, and professional growth.</p>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">Use the JNORA learning platform to support employee development, onboarding, internal training, and professional growth.</p>
           <NuxtLink :to="{ path: '/contact', query: { topic: 'Corporate Training' } }" class="btn-secondary mt-5 self-start">Discuss Corporate Training</NuxtLink>
         </div>
         <div class="card p-6 flex flex-col">

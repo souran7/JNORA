@@ -37,11 +37,11 @@ def register(role="student"):
     return email, r
 
 
-_, A = login("admin@pathway.demo", "Admin123!")
-_, S = login("sarah@pathway.demo", "Teach123!")
+_, A = login("admin@jnora.demo", "Admin123!")
+_, S = login("sarah@jnora.demo", "Teach123!")
 
 print("== password reset never leaks a token ==")
-r = requests.post(f"{BASE}/auth/forgot-password", json={"email": "admin@pathway.demo"})
+r = requests.post(f"{BASE}/auth/forgot-password", json={"email": "admin@jnora.demo"})
 check("existing account: no token in response", r.status_code == 200 and "reset_token" not in r.json())
 r2 = requests.post(f"{BASE}/auth/forgot-password", json={"email": "nobody@nowhere.io"})
 check("unknown account: identical response (no enumeration)", r2.json() == r.json())
@@ -60,7 +60,7 @@ r = requests.get(f"{BASE}/quizzes/1", headers=X)
 check("non-enrolled user cannot open quiz", r.status_code == 403)
 r = requests.post(f"{BASE}/quizzes/1/attempts", headers=X, json={"answers": {}})
 check("non-enrolled user cannot submit quiz", r.status_code == 403)
-_, J = login("james@pathway.demo", "Teach123!")
+_, J = login("james@jnora.demo", "Teach123!")
 r = requests.post(f"{BASE}/quizzes/1/attempts", headers=J, json={"answers": {}})
 check("instructor of another course cannot submit quiz", r.status_code == 403, r.text[:100])
 

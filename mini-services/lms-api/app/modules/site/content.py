@@ -38,12 +38,23 @@ class HomeIn(BaseModel):
     lead: str = _s(400)
     learn_title: str = _s(120)
     learn_text: str = _s(600)
+    founder_badge: str = _s(80)
+    founder_quote: str = _s(600)
+    founder_name: str = _s(80)
+    founder_role: str = _s(120)
+    founder_photo: str = _s(1000)
     services_title: str = _s(120)
     services_lead: str = _s(400)
     why_title: str = _s(120)
     why_text: str = _s(400)
     cta_title: str = _s(120)
     cta_text: str = _s(400)
+
+    @field_validator("founder_photo")
+    @classmethod
+    def _founder_img(cls, v: str) -> str:
+        v = (v or "").strip()
+        return _media_url(v) if v else ""
 
 
 class ServiceItem(BaseModel):
@@ -121,6 +132,27 @@ class SocialIn(BaseModel):
         return _url(v)
 
 
+def _media_url(v: str) -> str:
+    v = (v or "").strip()
+    if not v:
+        raise ValueError("Image URL is required")
+    if len(v) > 1000 or any(c in v for c in "\r\n\t\x00"):
+        raise ValueError("Invalid image URL")
+    low = v.lower()
+    if not (low.startswith(("https://", "http://", "/api/media/files/", "/banners/", "/images/"))):
+        raise ValueError("Image must be an https:// link or an uploaded file")
+    if (v.startswith("/api/media/files/") or v.startswith("/banners/") or v.startswith("/images/")) and (".." in v or "//" in v[1:]):
+        raise ValueError("Invalid uploaded image path")
+    return v
+
+
+def _nav_link(v: str) -> str:
+    v = (v or "").strip()
+    if v and (not (v.startswith("/") or v.startswith("https://")) or v.startswith("//")):
+        raise ValueError("Use a site path like /courses or a full https:// link")
+    return v
+
+
 class BannerIn(BaseModel):
     enabled: bool = False
     text: str = _s(200)
@@ -131,12 +163,32 @@ class BannerIn(BaseModel):
     @field_validator("link_url")
     @classmethod
     def _link(cls, v: str) -> str:
-        v = (v or "").strip()
-        if v and not (v.startswith("/") or v.startswith("https://")):
-            raise ValueError("Use a site path like /courses or a full https:// link")
-        if v.startswith("//"):
-            raise ValueError("Use a site path like /courses or a full https:// link")
-        return v
+        return _nav_link(v)
+
+
+class CarouselSlide(BaseModel):
+    image_url: str = Field(min_length=1, max_length=1000)
+    title: str = _s(120)
+    subtitle: str = _s(240)
+    link_label: str = _s(40)
+    link_url: str = _s(300)
+
+    @field_validator("image_url")
+    @classmethod
+    def _img(cls, v: str) -> str:
+        return _media_url(v)
+
+    @field_validator("link_url")
+    @classmethod
+    def _link(cls, v: str) -> str:
+        return _nav_link(v)
+
+
+class CarouselIn(BaseModel):
+    enabled: bool = True
+    autoplay: bool = True
+    interval_seconds: int = Field(default=5, ge=2, le=30)
+    slides: list[CarouselSlide] = Field(default_factory=list, max_length=10)
 
 
 class LegalIn(BaseModel):
@@ -147,7 +199,7 @@ class LegalIn(BaseModel):
 
 SECTIONS: dict[str, type[BaseModel]] = {
     "home": HomeIn, "services": ServicesIn, "reasons": ReasonsIn, "about": AboutIn,
-    "contact": ContactIn, "social": SocialIn, "banner": BannerIn, "legal": LegalIn,
+    "contact": ContactIn, "social": SocialIn, "banner": BannerIn, "carousel": CarouselIn, "legal": LegalIn,
 }
 
 
@@ -162,18 +214,23 @@ def defaults() -> dict:
             "learn_title": "Build Skills. Advance Your Career. Keep Learning.",
             "learn_text": "Our Learning Management System gives learners access to structured courses and digital learning "
                           "resources designed to support professional development, digital skills, entrepreneurship, and lifelong learning.",
+            "founder_badge": "Founder's Note",
+            "founder_quote": "True learning happens when curiosity meets practical guidance. We built JNORA so every learner and organization has the tools, mentorship, and confidence to grow without limits.",
+            "founder_name": "Souran Jash",
+            "founder_role": "Founder, JNORA Technology Ltd.",
+            "founder_photo": "/images/souran-jash.jpg",
             "services_title": "Solutions that move your organization forward",
             "services_lead": "We provide technology solutions designed to help organizations improve productivity, efficiency, "
                              "digital operations, and service delivery.",
             "why_title": "Technology that creates possibilities",
-            "why_text": "Pathway Technology Ltd. combines practical technology solutions and digital learning to solve real-world challenges.",
+            "why_text": "JNORA Technology Ltd. combines practical technology solutions and digital learning to solve real-world challenges.",
             "cta_title": "Ready to Learn, Build, or Transform?",
             "cta_text": "Whether you need a technology solution, digital transformation support, training, or access to practical "
-                        "online courses, Pathway Technology Ltd. is ready to help.",
+                        "online courses, JNORA Technology Ltd. is ready to help.",
         },
         "services": {
             "hero_title": "Technology Solutions Designed Around Your Needs",
-            "hero_lead": "At Pathway Technology Ltd., we help businesses, institutions, and individuals use technology more "
+            "hero_lead": "At JNORA Technology Ltd., we help businesses, institutions, and individuals use technology more "
                          "effectively. Our services are designed to improve digital presence, operational efficiency, "
                          "productivity, and access to modern technology.",
             "items": [
@@ -215,13 +272,13 @@ def defaults() -> dict:
         ]},
         "about": {
             "hero_title": "Technology With Purpose. Learning With Impact.",
-            "hero_lead": "Pathway Technology Ltd. is a technology and digital learning company focused on delivering practical "
+            "hero_lead": "JNORA Technology Ltd. is a technology and digital learning company focused on delivering practical "
                          "technology solutions and creating opportunities for individuals and organizations to develop the "
                          "knowledge and skills needed in today's digital economy.",
             "intro": "We believe technology should do more than automate processes. It should create opportunities, improve "
                      "access to information, strengthen organizations, and empower people to achieve more.",
             "vision": "To become a leading technology and digital learning company that empowers individuals and organizations "
-                      "across Africa and beyond to achieve more through technology, innovation, and knowledge.",
+                      "across India and beyond to achieve more through technology, innovation, and knowledge.",
             "mission": "To deliver innovative technology solutions and accessible learning opportunities that enable people and "
                        "organizations to improve their capabilities, solve problems, and achieve sustainable growth.",
             "values": [
@@ -249,5 +306,47 @@ def defaults() -> dict:
             "instagram": settings.SOCIAL_INSTAGRAM or "", "x": settings.SOCIAL_X or "", "youtube": "",
         },
         "banner": {"enabled": False, "text": "", "link_label": "", "link_url": "", "tone": "brand"},
+        "carousel": {
+            "enabled": True,
+            "autoplay": True,
+            "interval_seconds": 5,
+            "slides": [
+                {
+                    "image_url": "/banners/banner-1.png",
+                    "title": "",
+                    "subtitle": "",
+                    "link_label": "",
+                    "link_url": "/courses",
+                },
+                {
+                    "image_url": "/banners/banner-2.png",
+                    "title": "",
+                    "subtitle": "",
+                    "link_label": "",
+                    "link_url": "/lms",
+                },
+                {
+                    "image_url": "/banners/banner-3.png",
+                    "title": "",
+                    "subtitle": "",
+                    "link_label": "",
+                    "link_url": "/lms",
+                },
+                {
+                    "image_url": "/banners/banner-4.png",
+                    "title": "",
+                    "subtitle": "",
+                    "link_label": "",
+                    "link_url": "/courses",
+                },
+                {
+                    "image_url": "/banners/banner-5.png",
+                    "title": "",
+                    "subtitle": "",
+                    "link_label": "",
+                    "link_url": "/courses",
+                },
+            ],
+        },
         "legal": {"privacy_html": None, "terms_html": None, "updated": ""},
     })

@@ -18,7 +18,7 @@ const now = ref(Date.now())
 let jitsi: any = null
 let tick: ReturnType<typeof setInterval> | undefined
 
-useSeoMeta({ title: () => session.value ? `${session.value.title} - Live class - Pathway` : 'Live class - Pathway' })
+useSeoMeta({ title: () => session.value ? `${session.value.title} - Live class - JNORA` : 'Live class - JNORA' })
 
 const load = async () => {
   try { session.value = await api.get<any>(`/live/${id}`, undefined, true) }

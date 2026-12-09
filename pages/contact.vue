@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Contact Us - Pathway Technology Ltd.', description: "Have a project, training need, partnership opportunity, or question? Let's talk." })
+useSeoMeta({ title: 'Contact Us - JNORA Technology Ltd.', description: "Have a project, training need, partnership opportunity, or question? Let's talk." })
 
 const route = useRoute()
 const api = useApi()
@@ -85,7 +85,7 @@ const hasDetails = computed(() => Object.values(contact.value).some(Boolean))
     <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
       <div class="rounded-3xl bg-gradient-to-br from-brand-600 to-brand-800 text-white p-8 sm:p-12">
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight max-w-3xl">Let's use technology and knowledge to create something better.</h2>
-        <p class="mt-3 text-brand-50 max-w-3xl leading-relaxed">Whether you are looking to build a digital solution, transform your organization, train your team, or develop your own skills, Pathway Technology Ltd. is ready to work with you.</p>
+        <p class="mt-3 text-brand-50 max-w-3xl leading-relaxed">Whether you are looking to build a digital solution, transform your organization, train your team, or develop your own skills, JNORA Technology Ltd. is ready to work with you.</p>
         <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <NuxtLink to="/lms" class="btn btn-light px-5 py-2.5 font-bold">Start Learning</NuxtLink>
           <NuxtLink to="/services" class="font-semibold text-white hover:underline">See our services →</NuxtLink>

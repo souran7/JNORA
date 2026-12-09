@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Search, Settings, ListTree, Users, BarChart3, ExternalLink, UserCog, Rocket, Undo2, Archive, Plus } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Courses - Admin - Pathway' })
+useSeoMeta({ title: 'Courses - Admin - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const api = useApi()

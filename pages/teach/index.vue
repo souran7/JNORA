@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { BookOpen, Users, Trophy, Banknote, Plus, TrendingUp, ClipboardCheck, UserX, FilePen, CheckCircle2, Mail } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Instructor Studio - Pathway' })
+useSeoMeta({ title: 'Instructor Studio - JNORA' })
 definePageMeta({ middleware: 'staff', layout: 'dashboard' })
 
 const { config: platform } = usePlatform()

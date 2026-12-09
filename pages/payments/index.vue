@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Receipt } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Payments - Pathway' })
+useSeoMeta({ title: 'Payments - JNORA' })
 definePageMeta({ middleware: 'auth', layout: 'dashboard' })
 
 const api = useApi()

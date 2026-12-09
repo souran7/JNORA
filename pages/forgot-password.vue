@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { KeyRound } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Reset password - Pathway' })
+useSeoMeta({ title: 'Reset password - JNORA' })
 
 const api = useApi()
 const { show } = useToast()

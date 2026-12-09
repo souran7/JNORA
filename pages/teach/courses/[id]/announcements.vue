@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Megaphone, Trash2, Send } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Announcements - Pathway' })
+useSeoMeta({ title: 'Announcements - JNORA' })
 definePageMeta({ middleware: 'staff', layout: 'dashboard' })
 
 const route = useRoute()

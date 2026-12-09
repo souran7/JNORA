@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { FolderTree, Plus, Pencil, Trash2 } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Categories - Pathway' })
+useSeoMeta({ title: 'Categories - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const api = useApi()

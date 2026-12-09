@@ -25,7 +25,7 @@ def render_certificate_pdf(*, user_name: str, course_title: str, instructor_name
     w, h = landscape(A4)
     c = canvas.Canvas(buf, pagesize=(w, h))
     c.setTitle(f"Certificate - {course_title}")
-    c.setAuthor("Pathway Technology Ltd.")
+    c.setAuthor("JNORA Technology Ltd.")
     c.setSubject(f"Certificate of completion {serial}")
 
     # frame
@@ -38,16 +38,38 @@ def render_certificate_pdf(*, user_name: str, course_title: str, instructor_name
     c.setLineWidth(1.2)
     c.rect(36, 36, w - 72, h - 72, stroke=1, fill=0)
 
-    # brand: rounded badge mark + name
+    # brand: layered JNORA badge mark + two-tone wordmark
     cx, cy = w / 2, h - 82
-    c.setFillColor(BRAND)
-    c.roundRect(cx - 19, cy - 19, 38, 38, 9, stroke=0, fill=1)
+    c.setFillColor(HexColor("#ac9af0"))
+    c.roundRect(cx - 21, cy - 13, 30, 34, 7, stroke=0, fill=1)
+    c.setFillColor(HexColor("#4025c0"))
+    c.roundRect(cx - 16, cy - 19, 34, 34, 8, stroke=0, fill=1)
     c.setFillColor(HexColor("#ffffff"))
-    c.setFont("Helvetica-Bold", 18)
-    c.drawCentredString(cx, cy - 6, "P")
-    c.setFillColor(BRAND_DARK)
+    c.setFont("Helvetica-Bold", 17)
+    c.drawCentredString(cx + 1, cy - 9, "J")
+    # graduation cap diamond atop the J
+    cap = c.beginPath()
+    cap.moveTo(cx + 1, cy + 12)
+    cap.lineTo(cx + 10, cy + 7.5)
+    cap.lineTo(cx + 1, cy + 3)
+    cap.lineTo(cx - 8, cy + 7.5)
+    cap.close()
+    c.drawPath(cap, stroke=0, fill=1)
+    c.setStrokeColor(HexColor("#ffffff"))
+    c.setLineWidth(1.1)
+    c.line(cx + 9, cy + 7.5, cx + 9, cy + 1.5)
+    # two-tone JNORA Technology Ltd. wordmark
     c.setFont("Helvetica-Bold", 14)
-    c.drawCentredString(w / 2, h - 122, "Pathway Technology Ltd.")
+    jno_w = c.stringWidth("JNO", "Helvetica-Bold", 14)
+    ra_w = c.stringWidth("RA", "Helvetica-Bold", 14)
+    tech_w = c.stringWidth(" Technology Ltd.", "Helvetica-Bold", 14)
+    sx = (w - (jno_w + ra_w + tech_w)) / 2
+    c.setFillColor(INK)
+    c.drawString(sx, h - 122, "JNO")
+    c.setFillColor(HexColor("#4829db"))
+    c.drawString(sx + jno_w, h - 122, "RA")
+    c.setFillColor(BRAND_DARK)
+    c.drawString(sx + jno_w + ra_w, h - 122, " Technology Ltd.")
 
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 12)
@@ -77,7 +99,7 @@ def render_certificate_pdf(*, user_name: str, course_title: str, instructor_name
     y = 120
     date_txt = issued_at.strftime("%d %B %Y")
     for x, value, label in ((w / 2 - 230, date_txt, "Date issued"),
-                            (w / 2 + 230, instructor_name or "Pathway", "Instructor")):
+                            (w / 2 + 230, instructor_name or "JNORA", "Instructor")):
         c.setFillColor(INK)
         c.setFont("Helvetica-Bold", 12)
         c.drawCentredString(x, y + 8, value)
@@ -94,7 +116,7 @@ def render_certificate_pdf(*, user_name: str, course_title: str, instructor_name
     c.setFillColor(GOLD)
     c.setFont("Helvetica-Bold", 9)
     c.drawCentredString(w / 2, y + 7, "VERIFIED")
-    c.drawCentredString(w / 2, y - 4, "PATHWAY")
+    c.drawCentredString(w / 2, y - 4, "JNORA")
 
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 8.5)

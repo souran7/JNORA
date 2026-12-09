@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Award, ExternalLink, Download } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'My Certificates - Pathway' })
+useSeoMeta({ title: 'My Certificates - JNORA' })
 definePageMeta({ middleware: 'auth', layout: 'dashboard' })
 
 const api = useApi()

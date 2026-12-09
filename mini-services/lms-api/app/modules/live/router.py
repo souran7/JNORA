@@ -152,7 +152,7 @@ def schedule(course_id: int, data: LiveIn, db: Session = Depends(get_db), user: 
         raise HTTPException(400, "Paste the https:// meeting link (Zoom, Google Meet, Teams…)")
     s = LiveSession(course_id=course.id, host_id=user.id, title=data.title.strip(), description=data.description,
                     starts_at=starts, duration_minutes=data.duration_minutes, provider=data.provider,
-                    external_url=url, room=f"pathway-{course.id}-{secrets.token_urlsafe(12)}")
+                    external_url=url, room=f"jnora-{course.id}-{secrets.token_urlsafe(12)}")
     db.add(s)
     db.commit()
     db.refresh(s)

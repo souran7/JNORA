@@ -26,8 +26,8 @@ def auth(email, pw):
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
 
-A = auth("admin@pathway.demo", "Admin123!")
-S = auth("sarah@pathway.demo", "Teach123!")
+A = auth("admin@jnora.demo", "Admin123!")
+S = auth("sarah@jnora.demo", "Teach123!")
 L = auth("emma@example.com", "Study123!")
 
 print("== access control ==")
@@ -52,14 +52,14 @@ check("search courses", len(r["items"]) == 1)
 
 print("== reassign instructor ==")
 inst = requests.get(f"{BASE}/admin/instructors", headers=A).json()
-james = next(i for i in inst if i["email"] == "james@pathway.demo")
-sarah = next(i for i in inst if i["email"] == "sarah@pathway.demo")
+james = next(i for i in inst if i["email"] == "james@jnora.demo")
+sarah = next(i for i in inst if i["email"] == "sarah@jnora.demo")
 emma_id = requests.get(f"{BASE}/auth/me", headers=L).json()["id"]
 r = requests.put(f"{BASE}/admin/courses/{py['id']}/instructor", headers=A, json={"instructor_id": emma_id})
 check("can't assign a learner", r.status_code == 400)
 r = requests.put(f"{BASE}/admin/courses/{py['id']}/instructor", headers=A, json={"instructor_id": james["id"]})
 check("reassign to James", r.status_code == 200, r.text[:120])
-J = auth("james@pathway.demo", "Teach123!")
+J = auth("james@jnora.demo", "Teach123!")
 check("James now manages it", any(c["id"] == py["id"] for c in requests.get(f"{BASE}/teach/courses", headers=J).json()))
 check("Sarah no longer can", requests.get(f"{BASE}/teach/courses/{py['id']}", headers=S).status_code == 403)
 r = requests.put(f"{BASE}/admin/courses/{py['id']}/instructor", headers=A, json={"instructor_id": sarah["id"]})
@@ -74,11 +74,11 @@ check("search by learner", r["items"] and all("emma" in e["user"]["email"] for e
 email = f"bulk-{uuid.uuid4().hex[:6]}@test.io"
 requests.post(f"{BASE}/auth/register", json={"email": email, "password": "Test123!", "full_name": "Bulk Learner"})
 r = requests.post(f"{BASE}/admin/enrollments", headers=A, json={
-    "course_id": py["id"], "emails": [email, "emma@example.com", "nobody-here@test.io", "sarah@pathway.demo"], "notify": False})
+    "course_id": py["id"], "emails": [email, "emma@example.com", "nobody-here@test.io", "sarah@jnora.demo"], "notify": False})
 res = r.json()
 check("bulk enroll", r.status_code == 201 and res["enrolled"] == [email], res)
 check("reports already / unknown / staff", res["already"] == ["emma@example.com"] and res["not_found"] == ["nobody-here@test.io"]
-      and res["not_allowed"] == ["sarah@pathway.demo"], res)
+      and res["not_allowed"] == ["sarah@jnora.demo"], res)
 B = auth(email, "Test123!")
 check("learner can open the course", requests.get(f"{BASE}/enrollments/my/{py['id']}", headers=B).status_code == 200)
 eid = requests.get(f"{BASE}/admin/enrollments?search={email}", headers=A).json()["items"][0]["id"]
@@ -147,18 +147,28 @@ check("non-https social link rejected",
       requests.put(f"{BASE}/admin/site/content/social", headers=A, json={"facebook": "javascript:alert(1)"}).status_code == 422)
 check("unsafe banner link rejected",
       requests.put(f"{BASE}/admin/site/content/banner", headers=A, json={"enabled": True, "text": "x", "link_url": "//evil.example"}).status_code == 422)
-r = requests.put(f"{BASE}/admin/site/content/contact", headers=A, json=dict(pub["contact"], email="hello@pathway.test", phone="+234 800 000 0000"))
+r = requests.put(f"{BASE}/admin/site/content/contact", headers=A, json=dict(pub["contact"], email="hello@jnora.test", phone="+234 800 000 0000"))
 check("save contact", r.status_code == 200)
 cfg = requests.get(f"{BASE}/config/public").json()
-check("contact feeds the footer config", cfg["contact"]["email"] == "hello@pathway.test" and cfg["contact"]["phone"])
+check("contact feeds the footer config", cfg["contact"]["email"] == "hello@jnora.test" and cfg["contact"]["phone"])
 r = requests.put(f"{BASE}/admin/site/content/legal", headers=A, json={"privacy_html": "<h2>Data</h2><p>Hi<script>alert(1)</script><img src=x onerror=alert(1)></p>", "updated": "1 Nov 2026"})
 ph = r.json()["value"]["privacy_html"]
 check("legal HTML sanitized", "<script" not in ph and "onerror" not in ph and "<h2>Data</h2>" in ph, ph)
 requests.put(f"{BASE}/admin/site/content/banner", headers=A, json={"enabled": True, "text": "New cohort Monday", "link_label": "See courses", "link_url": "/courses"})
 check("banner published", requests.get(f"{BASE}/site/content").json()["banner"]["text"] == "New cohort Monday")
+check("unsafe carousel image rejected",
+      requests.put(f"{BASE}/admin/site/content/carousel", headers=A,
+                   json={"enabled": True, "slides": [{"image_url": "javascript:alert(1)"}]}).status_code == 422)
+check("unsafe carousel link rejected",
+      requests.put(f"{BASE}/admin/site/content/carousel", headers=A,
+                   json={"enabled": True, "slides": [{"image_url": "/api/media/files/a.png", "link_url": "//evil.test"}]}).status_code == 422)
+r = requests.put(f"{BASE}/admin/site/content/carousel", headers=A,
+                 json={"enabled": True, "autoplay": True, "interval_seconds": 4,
+                       "slides": [{"image_url": "/api/media/files/banner1.png", "title": "Spring Cohort", "link_url": "/courses"}]})
+check("carousel published", r.status_code == 200 and len(requests.get(f"{BASE}/site/content").json()["carousel"]["slides"]) == 1)
 meta = requests.get(f"{BASE}/admin/site/content", headers=A).json()["meta"]
 check("edit history recorded", meta["home"]["customized"] and meta["home"]["updated_by"] == "Amara Okafor", meta["home"])
-for sec in ("home", "contact", "legal", "banner"):
+for sec in ("home", "contact", "legal", "banner", "carousel"):
     requests.delete(f"{BASE}/admin/site/content/{sec}", headers=A)
 pub2 = requests.get(f"{BASE}/site/content").json()
 check("restore original", pub2["home"]["headline"] == pub["home"]["headline"] and pub2["banner"] == {"enabled": False}

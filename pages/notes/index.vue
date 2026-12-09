@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { NotebookPen, Bookmark, Trash2, ArrowRight } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Notes & bookmarks - Pathway' })
+useSeoMeta({ title: 'Notes & bookmarks - JNORA' })
 definePageMeta({ middleware: 'auth', layout: 'dashboard' })
 
 const api = useApi()

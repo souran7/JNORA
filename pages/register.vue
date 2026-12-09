@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { UserPlus, Briefcase } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Create account - Pathway' })
+useSeoMeta({ title: 'Create account - JNORA' })
 definePageMeta({ middleware: 'guest' })
 
 const auth = useAuth()
@@ -28,7 +28,7 @@ const submit = async () => {
     })
     show(user.instructor_requested
       ? `Welcome, ${user.full_name.split(' ')[0]}! An admin will review your instructor request - you can start learning meanwhile.`
-      : `Welcome to Pathway, ${user.full_name.split(' ')[0]}!`)
+      : `Welcome to JNORA, ${user.full_name.split(' ')[0]}!`)
     router.push(auth.homeFor(user))
   } catch (e: any) {
     show(e?.data?.detail || 'Registration failed', 'error')
@@ -75,7 +75,7 @@ const submit = async () => {
         </div>
         <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
           <input type="checkbox" class="rounded border-slate-300 text-brand-600" :checked="role === 'instructor'" @change="role = ($event.target as HTMLInputElement).checked ? 'instructor' : 'student'" />
-          I also want to teach on Pathway
+          I also want to teach on JNORA
         </label>
         <button type="submit" class="btn-primary w-full py-3" :disabled="loading">
           {{ loading ? 'Creating account…' : (role === 'instructor' ? 'Sign up & request instructor access' : 'Create account') }}

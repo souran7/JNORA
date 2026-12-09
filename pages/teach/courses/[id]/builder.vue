@@ -4,7 +4,7 @@ import {
   BarChart3, Save, Pencil, HelpCircle, ListPlus, GraduationCap
 } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Curriculum builder - Pathway' })
+useSeoMeta({ title: 'Curriculum builder - JNORA' })
 definePageMeta({ middleware: 'staff', layout: 'dashboard' })
 
 const route = useRoute()
@@ -334,7 +334,7 @@ const letter = (i: number) => String.fromCharCode(65 + i)
           <label class="label" for="teach-courses-id-bui-lessonForm-video_url">Video link</label>
           <input id="teach-courses-id-bui-lessonForm-video_url" v-model="lessonForm.video_url" class="input" placeholder="https://www.youtube.com/watch?v=… or https://vimeo.com/… or .mp4" />
           <p v-if="lessonForm.video_url && videoSource" class="text-xs text-brand-700 mt-1">
-            ✓ {{ videoKindLabel(videoSource) }} video detected. Students watch it inside Pathway only - no download or YouTube/Vimeo links.
+            ✓ {{ videoKindLabel(videoSource) }} video detected. Students watch it inside JNORA only - no download or YouTube/Vimeo links.
           </p>
           <p v-else-if="lessonForm.video_url" class="text-xs text-rose-600 mt-1">Unrecognised link. Paste a YouTube, Vimeo or direct .mp4/.webm link.</p>
           <p v-else class="text-xs text-slate-500 mt-1">Paste any normal YouTube or Vimeo link, or a direct video file link.</p>

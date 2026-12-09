@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pathway LMS - FastAPI backend launcher (modular monolith)
+# JNORA LMS - FastAPI backend launcher (modular monolith)
 cd "$(dirname "$0")"
 
 PY=python3

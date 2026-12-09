@@ -56,14 +56,14 @@ def main():
     now = utcnow()
 
     # ---------- users ----------
-    admin = m_auth.User(email="admin@pathway.demo", password_hash=hash_password("Admin123!"),
+    admin = m_auth.User(email="admin@jnora.demo", password_hash=hash_password("Admin123!"),
                         full_name="Amara Okafor", role=m_auth.UserRole.admin,
                         headline="Platform administrator")
-    sarah = m_auth.User(email="sarah@pathway.demo", password_hash=hash_password("Teach123!"),
+    sarah = m_auth.User(email="sarah@jnora.demo", password_hash=hash_password("Teach123!"),
                         full_name="Sarah Johnson", role=m_auth.UserRole.instructor,
                         headline="Senior Software Engineer & Educator",
                         bio="Sarah has 12 years of industry experience and has taught over 50,000 students how to code. She focuses on practical, project-driven learning.")
-    james = m_auth.User(email="james@pathway.demo", password_hash=hash_password("Teach123!"),
+    james = m_auth.User(email="james@jnora.demo", password_hash=hash_password("Teach123!"),
                         full_name="James Chen", role=m_auth.UserRole.instructor,
                         headline="Marketing Strategist & Designer",
                         bio="James has led growth teams at three startups and now teaches marketing and design."
@@ -370,7 +370,7 @@ def main():
     n(students[1], "certificate", "🎓 Course completed!", "Congratulations! You completed “Python Programming: Zero to Hero”.", "#", 2)
     n(students[0], "grade", "Quiz results available", "You scored 50% on “Python Fundamentals Quiz”. Review and try again!", "/learn/python-programming-zero-to-hero", 1)
     n(sarah, "discussion", "New question in Python Programming", "Michael Brown asked: “Stuck on the guessing game exercise”", "/courses/python-programming-zero-to-hero", 2, True)
-    n(admin, "system", "👋 Welcome to Pathway", "Your platform is ready. Explore the admin area to manage users and courses.", "/admin", 25, True)
+    n(admin, "system", "👋 Welcome to JNORA", "Your platform is ready. Explore the admin area to manage users and courses.", "/admin", 25, True)
     db.commit()
 
     # ---------- certificates ----------
@@ -379,9 +379,9 @@ def main():
 
     db.close()
     print("✅ Seed complete!")
-    print("   admin     : admin@pathway.demo / Admin123!")
-    print("   instructor: sarah@pathway.demo / Teach123!")
-    print("   instructor: james@pathway.demo / Teach123!")
+    print("   admin     : admin@jnora.demo / Admin123!")
+    print("   instructor: sarah@jnora.demo / Teach123!")
+    print("   instructor: james@jnora.demo / Teach123!")
     print("   student   : michael@example.com / Study123!")
     print("   student   : emma@example.com / Study123!  (completed Python course)")
 

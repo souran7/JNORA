@@ -1,4 +1,4 @@
-# Pathway LMS
+# JNORA LMS
 
 A full-featured, industry-standard Learning Management System built as a **modular monolith**: a Nuxt 3 frontend, a FastAPI backend, and SQLAlchemy 2.0 ORM over a portable schema (SQLite by default, PostgreSQL-ready).
 
@@ -8,7 +8,7 @@ A full-featured, industry-standard Learning Management System built as a **modul
 - Course catalog with categories, search and filtering
 - Course preview pages and secure enrollment
 - Learning experience with video lessons, rich text content and progress tracking
-- Watch-only video player for pasted YouTube / Vimeo / .mp4 links: plays inside Pathway with its own controls, a click-shield over the embed (no "Watch on YouTube", logo or suggested-video links) and downloads disabled for files
+- Watch-only video player for pasted YouTube / Vimeo / .mp4 links: plays inside JNORA with its own controls, a click-shield over the embed (no "Watch on YouTube", logo or suggested-video links) and downloads disabled for files
 - Drip release (lessons unlock N days after enrolling) and course prerequisites
 - Private notes and bookmarks inside every lesson, plus a calendar of assignment due dates and lesson unlocks
 - Downloadable PDF certificates
@@ -121,8 +121,8 @@ python3 test_platform.py   # cookie sessions, SMTP email, Paystack (self-contain
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | admin@pathway.demo | Admin123! |
-| Instructor | sarah@pathway.demo | Teach123! |
+| Admin | admin@jnora.demo | Admin123! |
+| Instructor | sarah@jnora.demo | Teach123! |
 | Student | michael@example.com | Study123! |
 
 ### Environment

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Search, UserPlus, Trash2, ExternalLink } from 'lucide-vue-next'
 
-useSeoMeta({ title: 'Enrollments - Admin - Pathway' })
+useSeoMeta({ title: 'Enrollments - Admin - JNORA' })
 definePageMeta({ middleware: 'admin', layout: 'dashboard' })
 
 const route = useRoute()
