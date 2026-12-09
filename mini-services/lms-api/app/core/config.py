@@ -54,6 +54,9 @@ class Settings(BaseSettings):
     SMTP_SECURITY: str = "starttls"            # starttls | ssl | none
     SMTP_TIMEOUT: int = 10
 
+    # ---- Google Sign-In (OAuth 2.0 Web Client ID) ----
+    GOOGLE_CLIENT_ID: str = ""
+
     # ---- payments (Paystack). Off by default.
     PAYSTACK_ENABLED: bool = False
     PAYSTACK_SECRET_KEY: str = ""
@@ -116,6 +119,10 @@ class Settings(BaseSettings):
     @property
     def jaas_enabled(self) -> bool:
         return bool(self.JAAS_APP_ID and self.JAAS_KID and self.JAAS_PRIVATE_KEY)
+
+    @property
+    def google_auth_enabled(self) -> bool:
+        return bool(self.GOOGLE_CLIENT_ID.strip())
 
     @property
     def use_supabase_storage(self) -> bool:

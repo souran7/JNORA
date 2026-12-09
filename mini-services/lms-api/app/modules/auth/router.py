@@ -7,7 +7,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_user
 from app.modules.auth.models import User
 from app.modules.auth.schemas import (
-    RegisterIn, LoginIn, RefreshIn, LogoutIn, ProfileUpdateIn, ChangePasswordIn,
+    RegisterIn, LoginIn, GoogleAuthIn, RefreshIn, LogoutIn, ProfileUpdateIn, ChangePasswordIn,
     ForgotPasswordIn, ResetPasswordIn, SessionOut, RefreshedOut, UserOut,
 )
 from app.modules.auth.service import AuthService
@@ -46,6 +46,13 @@ def login(data: LoginIn, request: Request, response: Response, db: Session = Dep
     _limit(request, "login")
     rate_limit(f"login-email:{data.email.lower()}", settings.AUTH_RATE_LIMIT_PER_MINUTE)
     user = AuthService.authenticate(db, data.email, data.password)
+    return _session_response(request, response, AuthService.issue_tokens(db, user), user)
+
+
+@router.post("/google", response_model=SessionOut, response_model_exclude_none=True)
+def google_auth(data: GoogleAuthIn, request: Request, response: Response, db: Session = Depends(get_db)):
+    _limit(request, "google-auth")
+    user = AuthService.authenticate_google(db, data.credential, data.role)
     return _session_response(request, response, AuthService.issue_tokens(db, user), user)
 
 

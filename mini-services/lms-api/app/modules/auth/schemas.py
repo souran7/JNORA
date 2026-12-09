@@ -20,6 +20,11 @@ class LoginIn(BaseModel):
     password: str
 
 
+class GoogleAuthIn(BaseModel):
+    credential: str = Field(min_length=20, max_length=4096)
+    role: Literal["student", "instructor"] = "student"
+
+
 class RefreshIn(BaseModel):
     refresh_token: Optional[str] = None
 

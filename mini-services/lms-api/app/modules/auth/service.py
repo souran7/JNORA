@@ -1,8 +1,12 @@
 import logging
+import secrets
 
 from fastapi import HTTPException
+import jwt
+from jwt import PyJWKClient
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.security import (
     hash_password,
     verify_password,
@@ -16,6 +20,7 @@ from app.modules.auth.models import User, UserRole, RefreshToken
 from app.modules.auth.schemas import RegisterIn
 
 log = logging.getLogger("lms.auth")
+_google_jwks = PyJWKClient("https://www.googleapis.com/oauth2/v3/certs", cache_keys=True, lifespan=3600)
 
 
 class AuthService:
@@ -55,6 +60,66 @@ class AuthService:
             raise HTTPException(401, "Invalid email or password")
         if not user.is_active:
             raise HTTPException(403, "This account has been deactivated")
+        return user
+
+    @staticmethod
+    def verify_google_credential(credential: str) -> dict:
+        client_id = settings.GOOGLE_CLIENT_ID.strip()
+        if not client_id:
+            raise HTTPException(503, "Google Sign-In is not configured on the server")
+        try:
+            key = _google_jwks.get_signing_key_from_jwt(credential)
+            claims = jwt.decode(
+                credential,
+                key.key,
+                algorithms=["RS256"],
+                audience=client_id,
+                options={"require": ["exp", "sub"]},
+            )
+        except Exception:
+            raise HTTPException(401, "Google sign-in token is invalid or expired")
+        if claims.get("iss") not in ("accounts.google.com", "https://accounts.google.com"):
+            raise HTTPException(401, "Invalid Google token issuer")
+        if not claims.get("email") or not claims.get("email_verified"):
+            raise HTTPException(401, "Google account email is not verified")
+        return claims
+
+    @staticmethod
+    def authenticate_google(db: Session, credential: str, role: str = "student") -> User:
+        claims = AuthService.verify_google_credential(credential)
+        email = str(claims["email"]).strip().lower()
+        picture = claims.get("picture")
+        avatar = str(picture)[:500] if isinstance(picture, str) and picture.startswith("https://") else None
+
+        user = AuthService.get_by_email(db, email)
+        if user:
+            if not user.is_active:
+                raise HTTPException(403, "This account has been deactivated")
+            if avatar and not user.avatar_url:
+                user.avatar_url = avatar
+                db.commit()
+                db.refresh(user)
+            return user
+
+        full_name = str(claims.get("name") or email.split("@")[0]).strip()[:255] or "Learner"
+        user = User(
+            email=email,
+            password_hash=hash_password(secrets.token_urlsafe(32)),
+            full_name=full_name,
+            avatar_url=avatar,
+            role=UserRole.student,
+            instructor_requested=(role == "instructor"),
+        )
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+        from app.shared import emails
+        emails.welcome(user.email, user.full_name, user.instructor_requested)
+        if user.instructor_requested:
+            from app.modules.notifications.service import notify
+            for admin in db.query(User).filter(User.role == UserRole.admin, User.is_active.is_(True)).all():
+                notify(db, admin.id, "system", "Instructor access requested",
+                       f"{user.full_name} ({user.email}) asked to become an instructor.", "/admin/users")
         return user
 
     @staticmethod

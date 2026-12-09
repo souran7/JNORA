@@ -10,7 +10,7 @@ const router = useRouter()
 const { show } = useToast()
 
 const form = ref({ full_name: '', email: '', password: '', confirm: '' })
-const role = ref((route.query.role as string) === 'instructor' ? 'instructor' : 'student')
+const role = ref<'student' | 'instructor'>((route.query.role as string) === 'instructor' ? 'instructor' : 'student')
 const loading = ref(false)
 
 const submit = async () => {
@@ -57,7 +57,7 @@ const submit = async () => {
       <form @submit.prevent="submit" class="space-y-4">
         <div>
           <label class="label" for="r-full_name">Full name</label>
-          <input id="r-full_name" v-model="form.full_name" autocomplete="name" type="text" class="input" placeholder="Ada Lovelace" />
+          <input id="r-full_name" v-model="form.full_name" autocomplete="name" type="text" class="input" placeholder="Souran Jash" />
         </div>
         <div>
           <label class="label" for="r-email">Email</label>
@@ -80,6 +80,9 @@ const submit = async () => {
         <button type="submit" class="btn-primary w-full py-3" :disabled="loading">
           {{ loading ? 'Creating account…' : (role === 'instructor' ? 'Sign up & request instructor access' : 'Create account') }}
         </button>
+
+        <GoogleSignInButton mode="signup" :role="role" :disabled="loading" />
+
         <p class="text-center text-sm text-slate-500">
           Already have an account? <NuxtLink to="/login" class="text-brand-700 font-semibold hover:underline">Sign in</NuxtLink>
         </p>

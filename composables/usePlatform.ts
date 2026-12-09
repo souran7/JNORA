@@ -2,6 +2,8 @@
 interface PlatformConfig {
   payments_enabled: boolean
   currency: string
+  paystack_public_key?: string | null
+  google_client_id?: string | null
   contact?: { email?: string; phone?: string; address?: string; hours?: string }
   social?: Record<string, string>
   enquiry_topics?: string[]

@@ -47,6 +47,7 @@ def public_config(db: Session = Depends(get_db)):
     return {
         "payments_enabled": settings.payments_enabled, "currency": settings.PAYMENT_CURRENCY,
         "paystack_public_key": settings.PAYSTACK_PUBLIC_KEY if settings.payments_enabled else None,
+        "google_client_id": settings.GOOGLE_CLIENT_ID.strip() or None,
         "contact": contact,
         "social": {k: v for k, v in c["social"].items() if v},
         "enquiry_topics": list(TOPICS),

@@ -70,6 +70,8 @@ const submit = async () => {
           <button type="submit" class="btn-primary w-full py-3" :disabled="loading">
             {{ loading ? 'Signing in…' : 'Sign in' }}
           </button>
+
+          <GoogleSignInButton mode="signin" :redirect="(route.query.redirect as string) || undefined" :disabled="loading" />
         </form>
 
         <div v-if="demoMode" class="mt-8">

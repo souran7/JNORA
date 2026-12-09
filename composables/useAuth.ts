@@ -40,6 +40,12 @@ export const useAuth = () => {
     return res.user
   }
 
+  const googleAuth = async (credential: string, role: 'student' | 'instructor' = 'student') => {
+    const res = await api.post<{ user: AuthUser }>('/auth/google', { credential, role }, true)
+    user.value = res.user
+    return res.user
+  }
+
   const fetchMe = async () => {
     if (user.value) return
     if (!hint.value && import.meta.client && !document.cookie.includes('lh_session=')) return
@@ -73,5 +79,5 @@ export const useAuth = () => {
     return '/dashboard'
   }
 
-  return { user, isLoggedIn, hasSession, isAdmin, isInstructor, isStudent, login, register, fetchMe, logout, homeFor }
+  return { user, isLoggedIn, hasSession, isAdmin, isInstructor, isStudent, login, register, googleAuth, fetchMe, logout, homeFor }
 }
